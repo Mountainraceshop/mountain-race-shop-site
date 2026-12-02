@@ -60,7 +60,7 @@
     preview.textContent = message;
     const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     document.getElementById('send-sms').href = `sms:+61420947505${isApple ? '&' : '?'}body=${encodeURIComponent(message)}`;
-    document.getElementById('send-email').href = `mailto:craig@mountainraceshop.com.au?subject=${encodeURIComponent('Workshop booking request — ' + bike)}&body=${encodeURIComponent(message)}`;
+    document.getElementById('send-email').href = `mailto:craig@mountainraceshop.com.au?subject=${encodeURIComponent('Workshop booking request — ' + bike)}&body=${encodeURIComponent(message.replace(/\n/g, '\r\n'))}`;
     document.getElementById('copy-status').textContent = '';
     form.hidden = true;
     review.hidden = false;
